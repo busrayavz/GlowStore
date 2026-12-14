@@ -54,5 +54,11 @@ namespace GlowStore
 
             lblSayfaBaslik.Text = baslik;
         }
+
+        private void btnKategoriler_Click(object sender, EventArgs e)
+        {
+            FrmKategoriler frm = new FrmKategoriler();
+            frm.ShowDialog();
+        }
     }
 }
