@@ -2,86 +2,62 @@ USE GlowStoreDB;
 GO
 
 
-CREATE OR ALTER PROCEDURE dbo.sp_Musteriler_Listele
+CREATE OR ALTER PROCEDURE dbo.sp_Kategoriler_Listele
 AS
 BEGIN
     SET NOCOUNT ON;
 
     SELECT
-        MusteriID,
-        Ad,
-        Soyad,
-        Telefon,
-        Eposta,
-        KayitTarihi
-    FROM dbo.Musteriler
-    ORDER BY MusteriID DESC;
+        KategoriID,
+        KategoriAdi,
+        Aciklama
+    FROM dbo.Kategoriler
+    ORDER BY KategoriID ASC;
 END;
 GO
 
-CREATE OR ALTER PROCEDURE dbo.sp_Musteriler_Ekle
-    @Ad NVARCHAR(100),
-    @Soyad NVARCHAR(100),
-    @Telefon NVARCHAR(30),
-    @Eposta NVARCHAR(150),
-    @KayitTarihi DATETIME2 = NULL
+CREATE OR ALTER PROCEDURE dbo.sp_Kategoriler_Ekle
+    @KategoriAdi NVARCHAR(50),
+    @Aciklama NVARCHAR(200) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    INSERT INTO dbo.Musteriler
-    (
-        Ad,
-        Soyad,
-        Telefon,
-        Eposta,
-        KayitTarihi
-    )
-    VALUES
-    (
-        @Ad,
-        @Soyad,
-        @Telefon,
-        @Eposta,
-        ISNULL(@KayitTarihi, SYSDATETIME())
-    );
+    INSERT INTO dbo.Kategoriler (KategoriAdi, Aciklama)
+    VALUES (@KategoriAdi, @Aciklama);
 END;
 GO
 
-CREATE OR ALTER PROCEDURE dbo.sp_Musteriler_Guncelle
-    @MusteriID INT,
-    @Ad NVARCHAR(100),
-    @Soyad NVARCHAR(100),
-    @Telefon NVARCHAR(30),
-    @Eposta NVARCHAR(150)
+CREATE OR ALTER PROCEDURE dbo.sp_Kategoriler_Guncelle
+    @KategoriID INT,
+    @KategoriAdi NVARCHAR(50),
+    @Aciklama NVARCHAR(200) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    UPDATE dbo.Musteriler
+    UPDATE dbo.Kategoriler
     SET
-        Ad = @Ad,
-        Soyad = @Soyad,
-        Telefon = @Telefon,
-        Eposta = @Eposta
-    WHERE MusteriID = @MusteriID;
+        KategoriAdi = @KategoriAdi,
+        Aciklama = @Aciklama
+    WHERE KategoriID = @KategoriID;
 END;
 GO
 
-CREATE OR ALTER PROCEDURE dbo.sp_Musteriler_Sil
-    @MusteriID INT
+CREATE OR ALTER PROCEDURE dbo.sp_Kategoriler_Sil
+    @KategoriID INT
 AS
 BEGIN
     SET NOCOUNT ON;
 
     BEGIN TRY
-        DELETE FROM dbo.Musteriler
-        WHERE MusteriID = @MusteriID;
+        DELETE FROM dbo.Kategoriler
+        WHERE KategoriID = @KategoriID;
     END TRY
     BEGIN CATCH
         IF ERROR_NUMBER() = 547
         BEGIN
-            RAISERROR(N'Bu müşteriye ait satış kaydı bulunduğu için müşteri silinemez.', 16, 1);
+            RAISERROR(N'Bu kategoriye bağlı ürünler bulunduğu için kategori silinemez.', 16, 1);
             RETURN;
         END;
         THROW;
@@ -107,37 +83,25 @@ END;
 GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_Tedarikciler_Ekle
-    @TedarikciAdi NVARCHAR(150),
-    @Telefon NVARCHAR(30),
-    @Eposta NVARCHAR(150),
-    @Adres NVARCHAR(250)
+    @TedarikciAdi NVARCHAR(100),
+    @Telefon NVARCHAR(15),
+    @Eposta NVARCHAR(100) = NULL,
+    @Adres NVARCHAR(250) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    INSERT INTO dbo.Tedarikciler
-    (
-        TedarikciAdi,
-        Telefon,
-        Eposta,
-        Adres
-    )
-    VALUES
-    (
-        @TedarikciAdi,
-        @Telefon,
-        @Eposta,
-        @Adres
-    );
+    INSERT INTO dbo.Tedarikciler (TedarikciAdi, Telefon, Eposta, Adres)
+    VALUES (@TedarikciAdi, @Telefon, @Eposta, @Adres);
 END;
 GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_Tedarikciler_Guncelle
     @TedarikciID INT,
-    @TedarikciAdi NVARCHAR(150),
-    @Telefon NVARCHAR(30),
-    @Eposta NVARCHAR(150),
-    @Adres NVARCHAR(250)
+    @TedarikciAdi NVARCHAR(100),
+    @Telefon NVARCHAR(15),
+    @Eposta NVARCHAR(100) = NULL,
+    @Adres NVARCHAR(250) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -174,6 +138,186 @@ END;
 GO
 
 
+CREATE OR ALTER PROCEDURE dbo.sp_Urunler_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        u.UrunID,
+        u.Barkod,
+        u.UrunAdi,
+        u.KategoriID,
+        k.KategoriAdi,
+        u.TedarikciID,
+        t.TedarikciAdi,
+        u.Fiyat,
+        u.StokMiktari,
+        u.KritikStokSeviyesi
+    FROM dbo.Urunler u
+    INNER JOIN dbo.Kategoriler k ON u.KategoriID = k.KategoriID
+    INNER JOIN dbo.Tedarikciler t ON u.TedarikciID = t.TedarikciID
+    ORDER BY u.UrunID DESC;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Urunler_Ekle
+    @Barkod NVARCHAR(30),
+    @UrunAdi NVARCHAR(150),
+    @KategoriID INT,
+    @TedarikciID INT,
+    @Fiyat DECIMAL(10,2),
+    @StokMiktari INT,
+    @KritikStokSeviyesi INT = 10
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.Urunler
+    (
+        Barkod,
+        UrunAdi,
+        KategoriID,
+        TedarikciID,
+        Fiyat,
+        StokMiktari,
+        KritikStokSeviyesi
+    )
+    VALUES
+    (
+        @Barkod,
+        @UrunAdi,
+        @KategoriID,
+        @TedarikciID,
+        @Fiyat,
+        @StokMiktari,
+        @KritikStokSeviyesi
+    );
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Urunler_Guncelle
+    @UrunID INT,
+    @Barkod NVARCHAR(30),
+    @UrunAdi NVARCHAR(150),
+    @KategoriID INT,
+    @TedarikciID INT,
+    @Fiyat DECIMAL(10,2),
+    @StokMiktari INT,
+    @KritikStokSeviyesi INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE dbo.Urunler
+    SET
+        Barkod = @Barkod,
+        UrunAdi = @UrunAdi,
+        KategoriID = @KategoriID,
+        TedarikciID = @TedarikciID,
+        Fiyat = @Fiyat,
+        StokMiktari = @StokMiktari,
+        KritikStokSeviyesi = @KritikStokSeviyesi
+    WHERE UrunID = @UrunID;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Urunler_Sil
+    @UrunID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    BEGIN TRY
+        DELETE FROM dbo.Urunler
+        WHERE UrunID = @UrunID;
+    END TRY
+    BEGIN CATCH
+        IF ERROR_NUMBER() = 547
+        BEGIN
+            RAISERROR(N'Bu ürüne ait satış kaydı bulunduğu için ürün silinemez.', 16, 1);
+            RETURN;
+        END;
+        THROW;
+    END CATCH
+END;
+GO
+
+
+CREATE OR ALTER PROCEDURE dbo.sp_Musteriler_Listele
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        MusteriID,
+        Ad,
+        Soyad,
+        Telefon,
+        Eposta,
+        KayitTarihi
+    FROM dbo.Musteriler
+    ORDER BY MusteriID DESC;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Musteriler_Ekle
+    @Ad NVARCHAR(50),
+    @Soyad NVARCHAR(50),
+    @Telefon NVARCHAR(15),
+    @Eposta NVARCHAR(100) = NULL,
+    @KayitTarihi DATETIME2 = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.Musteriler (Ad, Soyad, Telefon, Eposta, KayitTarihi)
+    VALUES (@Ad, @Soyad, @Telefon, @Eposta, ISNULL(@KayitTarihi, SYSDATETIME()));
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Musteriler_Guncelle
+    @MusteriID INT,
+    @Ad NVARCHAR(50),
+    @Soyad NVARCHAR(50),
+    @Telefon NVARCHAR(15),
+    @Eposta NVARCHAR(100) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE dbo.Musteriler
+    SET
+        Ad = @Ad,
+        Soyad = @Soyad,
+        Telefon = @Telefon,
+        Eposta = @Eposta
+    WHERE MusteriID = @MusteriID;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Musteriler_Sil
+    @MusteriID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    BEGIN TRY
+        DELETE FROM dbo.Musteriler
+        WHERE MusteriID = @MusteriID;
+    END TRY
+    BEGIN CATCH
+        IF ERROR_NUMBER() = 547
+        BEGIN
+            RAISERROR(N'Bu müşteriye ait satış kaydı bulunduğu için müşteri silinemez.', 16, 1);
+            RETURN;
+        END;
+        THROW;
+    END CATCH
+END;
+GO
+
+
 CREATE OR ALTER PROCEDURE dbo.sp_Satislar_Listele
 AS
 BEGIN
@@ -193,25 +337,14 @@ GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_Satislar_Ekle
     @MusteriID INT,
-    @SatisTarihi DATETIME2 = NULL,
-    @ToplamTutar DECIMAL(10,2)
+    @SatisTarihi DATETIME2 = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
 
     BEGIN TRY
-        INSERT INTO dbo.Satislar
-        (
-            MusteriID,
-            SatisTarihi,
-            ToplamTutar
-        )
-        VALUES
-        (
-            @MusteriID,
-            ISNULL(@SatisTarihi, SYSDATETIME()),
-            @ToplamTutar
-        );
+        INSERT INTO dbo.Satislar (MusteriID, SatisTarihi, ToplamTutar)
+        VALUES (@MusteriID, ISNULL(@SatisTarihi, SYSDATETIME()), 0);
 
         SELECT SCOPE_IDENTITY() AS EklenenSatisID;
     END TRY
@@ -224,8 +357,7 @@ GO
 CREATE OR ALTER PROCEDURE dbo.sp_Satislar_Guncelle
     @SatisID INT,
     @MusteriID INT,
-    @SatisTarihi DATETIME2,
-    @ToplamTutar DECIMAL(10,2)
+    @SatisTarihi DATETIME2
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -234,8 +366,7 @@ BEGIN
         UPDATE dbo.Satislar
         SET
             MusteriID = @MusteriID,
-            SatisTarihi = @SatisTarihi,
-            ToplamTutar = @ToplamTutar
+            SatisTarihi = @SatisTarihi
         WHERE SatisID = @SatisID;
     END TRY
     BEGIN CATCH
@@ -265,6 +396,7 @@ BEGIN
 END;
 GO
 
+
 CREATE OR ALTER PROCEDURE dbo.sp_SatisDetaylari_Listele
     @SatisID INT = NULL
 AS
@@ -289,15 +421,14 @@ GO
 CREATE OR ALTER PROCEDURE dbo.sp_SatisDetaylari_Ekle
     @SatisID INT,
     @UrunID INT,
-    @Adet INT,
-    @BirimFiyat DECIMAL(10,2),
-    @SatirToplami DECIMAL(10,2) = NULL
+    @Adet INT
 AS
 BEGIN
     SET NOCOUNT ON;
 
     DECLARE @MevcutStok INT;
-    DECLARE @HesaplananToplam DECIMAL(10,2) = ISNULL(@SatirToplami, @Adet * @BirimFiyat);
+    DECLARE @BirimFiyat DECIMAL(10,2);
+    DECLARE @HesaplananToplam DECIMAL(12,2);
 
     BEGIN TRY
         BEGIN TRANSACTION;
@@ -309,7 +440,9 @@ BEGIN
             RETURN;
         END;
 
-        SELECT @MevcutStok = StokMiktari
+        SELECT
+            @MevcutStok = StokMiktari,
+            @BirimFiyat = Fiyat
         FROM dbo.Urunler
         WHERE UrunID = @UrunID;
 
@@ -327,22 +460,10 @@ BEGIN
             RETURN;
         END;
 
-        INSERT INTO dbo.SatisDetaylari
-        (
-            SatisID,
-            UrunID,
-            Adet,
-            BirimFiyat,
-            SatirToplami
-        )
-        VALUES
-        (
-            @SatisID,
-            @UrunID,
-            @Adet,
-            @BirimFiyat,
-            @HesaplananToplam
-        );
+        SET @HesaplananToplam = @Adet * @BirimFiyat;
+
+        INSERT INTO dbo.SatisDetaylari (SatisID, UrunID, Adet, BirimFiyat, SatirToplami)
+        VALUES (@SatisID, @UrunID, @Adet, @BirimFiyat, @HesaplananToplam);
 
         UPDATE dbo.Urunler
         SET StokMiktari = StokMiktari - @Adet
@@ -366,28 +487,106 @@ CREATE OR ALTER PROCEDURE dbo.sp_SatisDetaylari_Guncelle
     @SatisDetayID INT,
     @SatisID INT,
     @UrunID INT,
-    @Adet INT,
-    @BirimFiyat DECIMAL(10,2),
-    @SatirToplami DECIMAL(10,2) = NULL
+    @Adet INT
 AS
 BEGIN
     SET NOCOUNT ON;
 
+    DECLARE @EskiSatisID INT;
+    DECLARE @EskiUrunID INT;
+    DECLARE @EskiAdet INT;
+    DECLARE @EskiSatirToplami DECIMAL(12,2);
+    DECLARE @MevcutStok INT;
+    DECLARE @BirimFiyat DECIMAL(10,2);
+    DECLARE @YeniToplam DECIMAL(12,2);
+
     BEGIN TRY
+        BEGIN TRANSACTION;
+
+        IF @Adet <= 0
+        BEGIN
+            RAISERROR(N'Satış adedi 0 veya negatif olamaz.', 16, 1);
+            ROLLBACK TRANSACTION;
+            RETURN;
+        END;
+
+        SELECT
+            @EskiSatisID = SatisID,
+            @EskiUrunID = UrunID,
+            @EskiAdet = Adet,
+            @EskiSatirToplami = SatirToplami
+        FROM dbo.SatisDetaylari
+        WHERE SatisDetayID = @SatisDetayID;
+
+        IF @EskiSatisID IS NULL
+        BEGIN
+            RAISERROR(N'Güncellenecek satış detayı bulunamadı.', 16, 1);
+            ROLLBACK TRANSACTION;
+            RETURN;
+        END;
+
+        UPDATE dbo.Urunler
+        SET StokMiktari = StokMiktari + @EskiAdet
+        WHERE UrunID = @EskiUrunID;
+
+        UPDATE dbo.Satislar
+        SET ToplamTutar = CASE
+            WHEN ToplamTutar - @EskiSatirToplami < 0 THEN 0
+            ELSE ToplamTutar - @EskiSatirToplami
+        END
+        WHERE SatisID = @EskiSatisID;
+
+        SELECT
+            @MevcutStok = StokMiktari,
+            @BirimFiyat = Fiyat
+        FROM dbo.Urunler
+        WHERE UrunID = @UrunID;
+
+       IF @MevcutStok IS NULL
+        BEGIN
+            RAISERROR(N'Belirtilen ürün bulunamadı.', 16, 1);
+            ROLLBACK TRANSACTION;
+            RETURN;
+        END;
+
+        IF @MevcutStok < @Adet
+        BEGIN
+            RAISERROR(N'Yetersiz stok! Güncelleme yapılamadı.', 16, 1);
+            ROLLBACK TRANSACTION;
+            RETURN;
+        END;
+
+        SET @YeniToplam = @Adet * @BirimFiyat;
+
         UPDATE dbo.SatisDetaylari
         SET
             SatisID = @SatisID,
             UrunID = @UrunID,
             Adet = @Adet,
             BirimFiyat = @BirimFiyat,
-            SatirToplami = ISNULL(@SatirToplami, @Adet * @BirimFiyat)
+            SatirToplami = @YeniToplam
         WHERE SatisDetayID = @SatisDetayID;
+
+        UPDATE dbo.Urunler
+        SET StokMiktari = StokMiktari - @Adet
+        WHERE UrunID = @UrunID;
+
+        UPDATE dbo.Satislar
+        SET ToplamTutar = ToplamTutar + @YeniToplam
+        WHERE SatisID = @SatisID;
+
+        COMMIT TRANSACTION;
     END TRY
     BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
         THROW;
     END CATCH
 END;
 GO
+
+      
+       
 
 CREATE OR ALTER PROCEDURE dbo.sp_SatisDetaylari_Sil
     @SatisDetayID INT
@@ -398,7 +597,7 @@ BEGIN
     DECLARE @SatisID INT;
     DECLARE @UrunID INT;
     DECLARE @Adet INT;
-    DECLARE @SatirToplami DECIMAL(10,2);
+    DECLARE @SatirToplami DECIMAL(12,2);
 
     BEGIN TRY
         BEGIN TRANSACTION;

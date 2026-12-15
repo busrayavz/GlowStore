@@ -52,22 +52,22 @@ INSERT INTO Urunler (Barkod, UrunAdi, KategoriID, TedarikciID, Fiyat, StokMiktar
 (N'869000100025', N'Çift Fazlı Göz Makyaj Temizleyici 150ml', 1, 1, 210.00, 34, 10);
 
 
-INSERT INTO Musteriler (Ad, Soyad, Telefon, Eposta) VALUES
-(N'Selin', N'Yılmaz', N'05321112233', N'selin.yilmaz@mail.com'),
-(N'Deniz', N'Kaya', N'05442223344', N'deniz.kaya@mail.com'),
-(N'Zeynep', N'Demir', N'05353334455', N'zeynep.demir@mail.com'),
-(N'Ece', N'Şahin', N'05054445566', N'ece.sahin@mail.com'),
-(N'Melis', N'Çelik', N'05305556677', N'melis.celik@mail.com'),
-(N'Beren', N'Aydın', N'05426667788', N'beren.aydin@mail.com'),
-(N'Kaan', N'Öztürk', N'05337778899', N'kaan.ozturk@mail.com'),
-(N'İpek', N'Arslan', N'05078889900', N'ipek.arslan@mail.com'),
-(N'Defne', N'Koç', N'05369990011', N'defne.koc@mail.com'),
-(N'Ceren', N'Kurt', N'05451110022', N'ceren.kurt@mail.com'),
-(N'Buse', N'Özdemir', N'05382221133', N'buse.ozdemir@mail.com'),
-(N'Emre', N'Yıldız', N'05063332244', N'emre.yildiz@mail.com'),
-(N'Duru', N'Aksoy', N'05394443355', N'duru.aksoy@mail.com'),
-(N'Sude', N'Polat', N'05415554466', N'sude.polat@mail.com'),
-(N'Mert', N'Korkmaz', N'05346665577', N'mert.korkmaz@mail.com');
+INSERT INTO Musteriler (Ad, Soyad, Telefon, Eposta, KayitTarihi) VALUES
+(N'Selin', N'Yılmaz', N'05321112233', N'selin.yilmaz@mail.com', '2026-09-01 10:00:00'),
+(N'Deniz', N'Kaya', N'05442223344', N'deniz.kaya@mail.com', '2026-09-15 11:30:00'),
+(N'Zeynep', N'Demir', N'05353334455', N'zeynep.demir@mail.com', '2026-09-28 14:00:00'),
+(N'Ece', N'Şahin', N'05054445566', N'ece.sahin@mail.com', '2026-10-10 09:45:00'),
+(N'Melis', N'Çelik', N'05305556677', N'melis.celik@mail.com', '2026-10-20 16:20:00'),
+(N'Beren', N'Aydın', N'05426667788', N'beren.aydin@mail.com', '2026-10-25 12:10:00'),
+(N'Kaan', N'Öztürk', N'05337778899', N'kaan.ozturk@mail.com', '2026-11-10 13:00:00'),
+(N'İpek', N'Arslan', N'05078889900', N'ipek.arslan@mail.com', '2026-11-15 15:30:00'),
+(N'Defne', N'Koç', N'05369990011', N'defne.koc@mail.com', '2026-11-25 10:15:00'),
+(N'Ceren', N'Kurt', N'05451110022', N'ceren.kurt@mail.com', '2026-12-03 17:00:00'),
+(N'Buse', N'Özdemir', N'05382221133', N'buse.ozdemir@mail.com', '2026-12-10 11:40:00'),
+(N'Emre', N'Yıldız', N'05063332244', N'emre.yildiz@mail.com', '2026-12-12 14:25:00'),
+(N'Duru', N'Aksoy', N'05394443355', N'duru.aksoy@mail.com', '2026-12-13 12:00:00'),
+(N'Sude', N'Polat', N'05415554466', N'sude.polat@mail.com', '2026-12-14 16:10:00'),
+(N'Mert', N'Korkmaz', N'05346665577', N'mert.korkmaz@mail.com', '2026-12-14 18:30:00');
 
 
 INSERT INTO Satislar (MusteriID, SatisTarihi, ToplamTutar) VALUES
