@@ -1,4 +1,4 @@
-
+﻿
 CREATE DATABASE GlowStoreDB;
 GO
 
@@ -30,7 +30,8 @@ CREATE TABLE Urunler (
     TedarikciID INT NOT NULL FOREIGN KEY REFERENCES Tedarikciler(TedarikciID),
     Fiyat DECIMAL(10,2) NOT NULL CHECK (Fiyat >= 0),
     StokMiktari INT NOT NULL CHECK (StokMiktari >= 0),
-    KritikStokSeviyesi INT NOT NULL DEFAULT 10 CHECK (KritikStokSeviyesi >= 0)
+    KritikStokSeviyesi INT NOT NULL DEFAULT 10 CHECK (KritikStokSeviyesi >= 0),
+    GorselYolu NVARCHAR(255) NULL
 );
 
 
@@ -59,5 +60,16 @@ CREATE TABLE SatisDetaylari (
     Adet INT NOT NULL CHECK (Adet > 0),
     BirimFiyat DECIMAL(10,2) NOT NULL CHECK (BirimFiyat >= 0),
     SatirToplami DECIMAL(12,2) NOT NULL CHECK (SatirToplami >= 0)
+);
+
+CREATE TABLE IslemLoglari (
+    LogID INT IDENTITY(1,1) PRIMARY KEY,
+    Tarih DATETIME NOT NULL DEFAULT GETDATE(),
+    Kullanici NVARCHAR(50) NOT NULL DEFAULT N'Büşra Yavuz',
+    IslemTuru NVARCHAR(20) NOT NULL,
+    TabloAdi NVARCHAR(50) NOT NULL,
+    Aciklama NVARCHAR(500) NOT NULL,
+    UrunID INT NULL FOREIGN KEY REFERENCES Urunler(UrunID) ON DELETE SET NULL,
+    SatisID INT NULL FOREIGN KEY REFERENCES Satislar(SatisID) ON DELETE SET NULL
 );
 GO

@@ -26,12 +26,13 @@ namespace GlowStore
                 btnStok,
                 btnMusteriler,
                 btnRaporlar,
-                btnAyarlar
+                btnLoglar
             };
 
             pnlMenu.Paint += PnlMenu_Paint;
             pnlUst.Paint += PnlUst_Paint;
             Load += FrmAna_Load;
+            FormClosed += (s, e) => Application.Exit();
         }
 
         private void PnlMenu_Paint(object sender, PaintEventArgs e)
@@ -168,8 +169,8 @@ namespace GlowStore
                 case "Raporlar":
                     FormGetir(new FrmRaporlar(), btnRaporlar);
                     break;
-                case "Ayarlar":
-                    FormGetir(new FrmAyarlar(this), btnAyarlar);
+                case "Loglar":
+                    FormGetir(new FrmLoglar(), btnLoglar);
                     break;
             }
         }
@@ -251,9 +252,9 @@ namespace GlowStore
             FormGetir(new FrmRaporlar(), btnRaporlar);
         }
 
-        private void btnAyarlar_Click(object sender, EventArgs e)
+        private void btnLoglar_Click(object sender, EventArgs e)
         {
-            FormGetir(new FrmAyarlar(this), btnAyarlar);
+            FormGetir(new FrmLoglar(), btnLoglar);
         }
 
         private void btnCikis_Click(object sender, EventArgs e)

@@ -64,6 +64,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DbHelper.cs" />
+    <Compile Include="ImageHelper.cs" />
     <Compile Include="ModernControls.cs" />
     <Compile Include="TemaHelper.cs" />
     <Compile Include="FrmAna.cs">
@@ -78,17 +79,17 @@
     <Compile Include="FrmAnaSayfa.Designer.cs">
       <DependentUpon>FrmAnaSayfa.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmAyarlar.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmAyarlar.Designer.cs">
-      <DependentUpon>FrmAyarlar.cs</DependentUpon>
-    </Compile>
     <Compile Include="FrmKategoriler.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmKategoriler.Designer.cs">
       <DependentUpon>FrmKategoriler.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmLoglar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLoglar.Designer.cs">
+      <DependentUpon>FrmLoglar.cs</DependentUpon>
     </Compile>
     <Compile Include="FrmMusteriler.cs">
       <SubType>Form</SubType>
@@ -156,6 +157,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\ProductImages\*.jpeg">
+      <Link>ProductImages\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

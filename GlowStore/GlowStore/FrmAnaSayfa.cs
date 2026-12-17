@@ -59,6 +59,7 @@ namespace GlowStore
             TemaHelper.KartUygula(pnlStokKart);
 
             TemaHelper.ButonBirincil(btnBannerHizli);
+            TemaHelper.ButonAltin(btnBannerVitrin);
 
             TemaHelper.EtiketBaslikUygula(lblGrafikBaslik);
             TemaHelper.EtiketBaslikUygula(lblCokSatanBaslik);
@@ -193,23 +194,35 @@ namespace GlowStore
                 decimal maxAdet = Convert.ToDecimal(dt.Rows[0]["ToplamSatilanAdet"]);
                 if (maxAdet <= 0) maxAdet = 1;
 
-                int rowH = 33;
+                int rowH = 34;
                 for (int i = 0; i < maxCount; i++)
                 {
                     DataRow r = dt.Rows[i];
                     string ad = r["UrunAdi"].ToString();
+                    string gorselYolu = dt.Columns.Contains("GorselYolu") && r["GorselYolu"] != DBNull.Value
+                        ? r["GorselYolu"].ToString()
+                        : null;
                     int adet = Convert.ToInt32(r["ToplamSatilanAdet"]);
                     int y = i * rowH;
 
                     Label lblSira = new Label
                     {
                         Text = (i + 1).ToString(),
-                        Font = new Font("Georgia", 9F, FontStyle.Bold),
+                        Font = new Font("Georgia", 8.5F, FontStyle.Bold),
                         ForeColor = TemaHelper.Bordo,
                         BackColor = TemaHelper.AcikSampanya,
                         TextAlign = ContentAlignment.MiddleCenter,
-                        Size = new Size(20, 20),
-                        Location = new Point(2, y + 2)
+                        Size = new Size(18, 18),
+                        Location = new Point(0, y + 6)
+                    };
+
+                    RoundedPictureBox picThumb = new RoundedPictureBox
+                    {
+                        Size = new Size(28, 28),
+                        Location = new Point(22, y + 2),
+                        BorderRadius = 7,
+                        BorderColor = TemaHelper.KartCerceve,
+                        Image = ImageHelper.OnizlemeResmiGetir(gorselYolu, 28, 28)
                     };
 
                     Label lblAd = new Label
@@ -218,8 +231,8 @@ namespace GlowStore
                         Font = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold),
                         ForeColor = TemaHelper.KoyuMetin,
                         AutoEllipsis = true,
-                        Location = new Point(28, y + 2),
-                        Size = new Size(Math.Max(100, pnlCokSatanListe.Width - 95), 18),
+                        Location = new Point(56, y + 1),
+                        Size = new Size(Math.Max(90, pnlCokSatanListe.Width - 120), 17),
                         Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
                     };
 
@@ -229,21 +242,22 @@ namespace GlowStore
                         Font = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold),
                         ForeColor = TemaHelper.Bordo,
                         TextAlign = ContentAlignment.MiddleRight,
-                        Location = new Point(pnlCokSatanListe.Width - 62, y + 2),
-                        Size = new Size(58, 18),
+                        Location = new Point(pnlCokSatanListe.Width - 60, y + 1),
+                        Size = new Size(56, 17),
                         Anchor = AnchorStyles.Top | AnchorStyles.Right
                     };
 
                     BurgundyProgressBar bar = new BurgundyProgressBar
                     {
-                        Location = new Point(28, y + 22),
-                        Size = new Size(Math.Max(100, pnlCokSatanListe.Width - 36), 6),
+                        Location = new Point(56, y + 22),
+                        Size = new Size(Math.Max(90, pnlCokSatanListe.Width - 64), 6),
                         Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                         Progress = (float)(adet * 100m / maxAdet),
                         FillColor = i == 0 ? TemaHelper.Bordo : Color.FromArgb(145, 72, 82)
                     };
 
                     pnlCokSatanListe.Controls.Add(lblSira);
+                    pnlCokSatanListe.Controls.Add(picThumb);
                     pnlCokSatanListe.Controls.Add(lblAd);
                     pnlCokSatanListe.Controls.Add(lblAdet);
                     pnlCokSatanListe.Controls.Add(bar);

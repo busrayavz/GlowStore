@@ -20,7 +20,7 @@
             this.pnlMenu = new System.Windows.Forms.Panel();
             this.lblSlogan = new System.Windows.Forms.Label();
             this.btnCikis = new GlowStore.RoundedButton();
-            this.btnAyarlar = new GlowStore.RoundedButton();
+            this.btnLoglar = new GlowStore.RoundedButton();
             this.btnRaporlar = new GlowStore.RoundedButton();
             this.btnMusteriler = new GlowStore.RoundedButton();
             this.btnStok = new GlowStore.RoundedButton();
@@ -52,7 +52,7 @@
             this.pnlMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(88)))), ((int)(((byte)(17)))), ((int)(((byte)(26)))));
             this.pnlMenu.Controls.Add(this.lblSlogan);
             this.pnlMenu.Controls.Add(this.btnCikis);
-            this.pnlMenu.Controls.Add(this.btnAyarlar);
+            this.pnlMenu.Controls.Add(this.btnLoglar);
             this.pnlMenu.Controls.Add(this.btnRaporlar);
             this.pnlMenu.Controls.Add(this.btnMusteriler);
             this.pnlMenu.Controls.Add(this.btnStok);
@@ -117,7 +117,7 @@
             this.btnUrunler.Padding = new System.Windows.Forms.Padding(12, 0, 8, 0);
             this.btnUrunler.Size = new System.Drawing.Size(202, 42);
             this.btnUrunler.TabIndex = 3;
-            this.btnUrunler.Text = "Ürünler";
+            this.btnUrunler.Text = "Ürün Vitrini";
             this.btnUrunler.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnUrunler.Click += new System.EventHandler(this.btnUrunler_Click);
             // 
@@ -205,19 +205,19 @@
             this.btnRaporlar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnRaporlar.Click += new System.EventHandler(this.btnRaporlar_Click);
             // 
-            // btnAyarlar
+            // btnLoglar
             // 
-            this.btnAyarlar.BorderRadius = 10;
-            this.btnAyarlar.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnAyarlar.IconGlyph = "⚙";
-            this.btnAyarlar.Location = new System.Drawing.Point(14, 476);
-            this.btnAyarlar.Name = "btnAyarlar";
-            this.btnAyarlar.Padding = new System.Windows.Forms.Padding(12, 0, 8, 0);
-            this.btnAyarlar.Size = new System.Drawing.Size(202, 42);
-            this.btnAyarlar.TabIndex = 10;
-            this.btnAyarlar.Text = "Ayarlar";
-            this.btnAyarlar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAyarlar.Click += new System.EventHandler(this.btnAyarlar_Click);
+            this.btnLoglar.BorderRadius = 10;
+            this.btnLoglar.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnLoglar.IconGlyph = "☰";
+            this.btnLoglar.Location = new System.Drawing.Point(14, 476);
+            this.btnLoglar.Name = "btnLoglar";
+            this.btnLoglar.Padding = new System.Windows.Forms.Padding(12, 0, 8, 0);
+            this.btnLoglar.Size = new System.Drawing.Size(202, 42);
+            this.btnLoglar.TabIndex = 10;
+            this.btnLoglar.Text = "İşlem Logları";
+            this.btnLoglar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLoglar.Click += new System.EventHandler(this.btnLoglar_Click);
             // 
             // btnCikis
             // 
@@ -408,7 +408,7 @@
         private GlowStore.RoundedButton btnStok;
         private GlowStore.RoundedButton btnMusteriler;
         private GlowStore.RoundedButton btnRaporlar;
-        private GlowStore.RoundedButton btnAyarlar;
+        private GlowStore.RoundedButton btnLoglar;
         private GlowStore.RoundedButton btnCikis;
         private System.Windows.Forms.Label lblSlogan;
         private System.Windows.Forms.Panel pnlUst;

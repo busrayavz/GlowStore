@@ -1,4 +1,4 @@
-USE GlowStoreDB;
+﻿USE GlowStoreDB;
 GO
 
 
@@ -50,6 +50,10 @@ INSERT INTO Urunler (Barkod, UrunAdi, KategoriID, TedarikciID, Fiyat, StokMiktar
 (N'869000100023', N'Profesyonel 8li Makyaj Fırça Seti', 7, 7, 640.00, 4, 8),     -- Kritik stok
 (N'869000100024', N'Dudak Peelingi & Balm İkili Set', 8, 8, 280.00, 20, 10),
 (N'869000100025', N'Çift Fazlı Göz Makyaj Temizleyici 150ml', 1, 1, 210.00, 34, 10);
+
+UPDATE dbo.Urunler
+SET GorselYolu = N'urun' + CAST(UrunID AS NVARCHAR(10)) + N'.jpeg'
+WHERE UrunID BETWEEN 1 AND 25;
 
 
 INSERT INTO Musteriler (Ad, Soyad, Telefon, Eposta, KayitTarihi) VALUES

@@ -967,4 +967,113 @@ namespace GlowStore
             }
         }
     }
+
+    public class RoundedPictureBox : Control
+    {
+        private Image image;
+        private int borderRadius = 12;
+        private Color borderColor = Color.FromArgb(234, 223, 213);
+        private Color fillColor = Color.FromArgb(248, 242, 236);
+
+        public RoundedPictureBox()
+        {
+            SetStyle(
+                ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.UserPaint |
+                ControlStyles.OptimizedDoubleBuffer |
+                ControlStyles.ResizeRedraw |
+                ControlStyles.SupportsTransparentBackColor,
+                true);
+            DoubleBuffered = true;
+            BackColor = Color.Transparent;
+            Size = new Size(120, 120);
+        }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Image Image
+        {
+            get => image;
+            set
+            {
+                if (image != null && !ReferenceEquals(image, value))
+                {
+                    image.Dispose();
+                }
+                image = value;
+                Invalidate();
+            }
+        }
+
+        [Category("Appearance")]
+        public int BorderRadius
+        {
+            get => borderRadius;
+            set { borderRadius = Math.Max(0, value); Invalidate(); }
+        }
+
+        [Category("Appearance")]
+        public Color BorderColor
+        {
+            get => borderColor;
+            set { borderColor = value; Invalidate(); }
+        }
+
+        [Category("Appearance")]
+        public Color FillColor
+        {
+            get => fillColor;
+            set { fillColor = value; Invalidate(); }
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+
+            RectangleF rect = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
+            if (rect.Width <= 2 || rect.Height <= 2) return;
+
+            using (GraphicsPath path = GraphicsExtensions.CreateRoundedRect(rect, borderRadius))
+            {
+                using (SolidBrush bg = new SolidBrush(fillColor))
+                {
+                    g.FillPath(bg, path);
+                }
+
+                if (image != null)
+                {
+                    GraphicsState state = g.Save();
+                    g.SetClip(path);
+
+                    // Cover-fit: oranı koruyarak alanı doldur
+                    float scale = Math.Max(rect.Width / image.Width, rect.Height / image.Height);
+                    float drawW = image.Width * scale;
+                    float drawH = image.Height * scale;
+                    float drawX = rect.X + (rect.Width - drawW) / 2f;
+                    float drawY = rect.Y + (rect.Height - drawH) / 2f;
+
+                    g.DrawImage(image, drawX, drawY, drawW, drawH);
+                    g.Restore(state);
+                }
+
+                using (Pen pen = new Pen(borderColor, 1.2f))
+                {
+                    g.DrawPath(pen, path);
+                }
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && image != null)
+            {
+                image.Dispose();
+                image = null;
+            }
+            base.Dispose(disposing);
+        }
+    }
 }

@@ -1,4 +1,4 @@
-USE GlowStoreDB;
+﻿USE GlowStoreDB;
 GO
 
 
@@ -153,7 +153,8 @@ BEGIN
         t.TedarikciAdi,
         u.Fiyat,
         u.StokMiktari,
-        u.KritikStokSeviyesi
+        u.KritikStokSeviyesi,
+        u.GorselYolu
     FROM dbo.Urunler u
     INNER JOIN dbo.Kategoriler k ON u.KategoriID = k.KategoriID
     INNER JOIN dbo.Tedarikciler t ON u.TedarikciID = t.TedarikciID
@@ -168,7 +169,8 @@ CREATE OR ALTER PROCEDURE dbo.sp_Urunler_Ekle
     @TedarikciID INT,
     @Fiyat DECIMAL(10,2),
     @StokMiktari INT,
-    @KritikStokSeviyesi INT = 10
+    @KritikStokSeviyesi INT = 10,
+    @GorselYolu NVARCHAR(255) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -181,7 +183,8 @@ BEGIN
         TedarikciID,
         Fiyat,
         StokMiktari,
-        KritikStokSeviyesi
+        KritikStokSeviyesi,
+        GorselYolu
     )
     VALUES
     (
@@ -191,7 +194,8 @@ BEGIN
         @TedarikciID,
         @Fiyat,
         @StokMiktari,
-        @KritikStokSeviyesi
+        @KritikStokSeviyesi,
+        @GorselYolu
     );
 END;
 GO
@@ -204,7 +208,8 @@ CREATE OR ALTER PROCEDURE dbo.sp_Urunler_Guncelle
     @TedarikciID INT,
     @Fiyat DECIMAL(10,2),
     @StokMiktari INT,
-    @KritikStokSeviyesi INT
+    @KritikStokSeviyesi INT,
+    @GorselYolu NVARCHAR(255) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -217,7 +222,8 @@ BEGIN
         TedarikciID = @TedarikciID,
         Fiyat = @Fiyat,
         StokMiktari = @StokMiktari,
-        KritikStokSeviyesi = @KritikStokSeviyesi
+        KritikStokSeviyesi = @KritikStokSeviyesi,
+        GorselYolu = @GorselYolu
     WHERE UrunID = @UrunID;
 END;
 GO
@@ -661,7 +667,8 @@ BEGIN
         t.TedarikciAdi,
         u.Fiyat,
         u.StokMiktari,
-        u.KritikStokSeviyesi
+        u.KritikStokSeviyesi,
+        u.GorselYolu
     FROM dbo.Urunler u
     INNER JOIN dbo.Kategoriler k ON u.KategoriID = k.KategoriID
     INNER JOIN dbo.Tedarikciler t ON u.TedarikciID = t.TedarikciID

@@ -65,6 +65,7 @@ namespace GlowStore
             this.lblKpiSiparisBaslik = new System.Windows.Forms.Label();
             this.lblKpiSiparisIkon = new System.Windows.Forms.Label();
             this.pnlBanner = new GlowStore.RoundedPanel();
+            this.btnBannerVitrin = new GlowStore.RoundedButton();
             this.btnBannerHizli = new GlowStore.RoundedButton();
             this.lblBannerAlt = new System.Windows.Forms.Label();
             this.lblBannerBaslik = new System.Windows.Forms.Label();
@@ -104,6 +105,7 @@ namespace GlowStore
             // 
             this.pnlBanner.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(204)))), ((int)(((byte)(184)))));
             this.pnlBanner.BorderRadius = 14;
+            this.pnlBanner.Controls.Add(this.btnBannerVitrin);
             this.pnlBanner.Controls.Add(this.btnBannerHizli);
             this.pnlBanner.Controls.Add(this.lblBannerAlt);
             this.pnlBanner.Controls.Add(this.lblBannerBaslik);
@@ -140,6 +142,17 @@ namespace GlowStore
             this.lblBannerAlt.TabIndex = 1;
             this.lblBannerAlt.Text = "GlowStore mağaza performansınız, stok dengeniz ve güncel sipariş özetiniz.";
             // 
+            // btnBannerVitrin
+            // 
+            this.btnBannerVitrin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBannerVitrin.BorderRadius = 10;
+            this.btnBannerVitrin.Location = new System.Drawing.Point(658, 20);
+            this.btnBannerVitrin.Name = "btnBannerVitrin";
+            this.btnBannerVitrin.Size = new System.Drawing.Size(156, 38);
+            this.btnBannerVitrin.TabIndex = 2;
+            this.btnBannerVitrin.Text = "Ürün Vitrini →";
+            this.btnBannerVitrin.Click += new System.EventHandler(this.btnHizliUrun_Click);
+            // 
             // btnBannerHizli
             // 
             this.btnBannerHizli.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -147,7 +160,7 @@ namespace GlowStore
             this.btnBannerHizli.Location = new System.Drawing.Point(824, 20);
             this.btnBannerHizli.Name = "btnBannerHizli";
             this.btnBannerHizli.Size = new System.Drawing.Size(162, 38);
-            this.btnBannerHizli.TabIndex = 2;
+            this.btnBannerHizli.TabIndex = 3;
             this.btnBannerHizli.Text = "Hızlı Erişim →";
             this.btnBannerHizli.Click += new System.EventHandler(this.btnHizliSiparis_Click);
             // 
@@ -760,6 +773,7 @@ namespace GlowStore
         private GlowStore.RoundedPanel pnlBanner;
         private System.Windows.Forms.Label lblBannerBaslik;
         private System.Windows.Forms.Label lblBannerAlt;
+        private GlowStore.RoundedButton btnBannerVitrin;
         private GlowStore.RoundedButton btnBannerHizli;
         private System.Windows.Forms.TableLayoutPanel tlpKpi;
         private GlowStore.RoundedPanel pnlKpiSiparis;

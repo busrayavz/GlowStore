@@ -1,4 +1,4 @@
-USE GlowStoreDB;
+﻿USE GlowStoreDB;
 GO
 
 IF OBJECT_ID('dbo.KritikStokLog', 'U') IS NULL
@@ -133,12 +133,13 @@ BEGIN
         u.UrunID,
         u.UrunAdi,
         k.KategoriAdi,
+        u.GorselYolu,
         SUM(sd.Adet) AS ToplamSatilanAdet,
         SUM(sd.SatirToplami) AS ToplamCiro
     FROM dbo.Urunler u
     INNER JOIN dbo.Kategoriler k ON u.KategoriID = k.KategoriID
     INNER JOIN dbo.SatisDetaylari sd ON u.UrunID = sd.UrunID
-    GROUP BY u.UrunID, u.UrunAdi, k.KategoriAdi
+    GROUP BY u.UrunID, u.UrunAdi, k.KategoriAdi, u.GorselYolu
     ORDER BY ToplamSatilanAdet DESC;
 END;
 GO
