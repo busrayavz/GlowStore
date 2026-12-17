@@ -30,7 +30,7 @@ CREATE TABLE Urunler (
     TedarikciID INT NOT NULL FOREIGN KEY REFERENCES Tedarikciler(TedarikciID),
     Fiyat DECIMAL(10,2) NOT NULL CHECK (Fiyat >= 0),
     StokMiktari INT NOT NULL CHECK (StokMiktari >= 0),
-    KritikStokSeviyesi INT NOT NULL DEFAULT 10
+    KritikStokSeviyesi INT NOT NULL DEFAULT 10 CHECK (KritikStokSeviyesi >= 0)
 );
 
 
@@ -48,7 +48,7 @@ CREATE TABLE Satislar (
     SatisID INT IDENTITY(1,1) PRIMARY KEY,
     MusteriID INT NOT NULL FOREIGN KEY REFERENCES Musteriler(MusteriID),
     SatisTarihi DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
-    ToplamTutar DECIMAL(12,2) NOT NULL DEFAULT 0
+    ToplamTutar DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (ToplamTutar >= 0)
 );
 
 /*Satış Detayları Tablosu (Satislar ve Urunler ile ilişkili)*/

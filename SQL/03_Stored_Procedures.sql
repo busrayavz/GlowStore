@@ -639,3 +639,153 @@ BEGIN
     END CATCH
 END;
 GO
+
+/* ARAMA, FİLTRELEME VE HIZLI STOK PROSEDÜRLERİ */
+
+CREATE OR ALTER PROCEDURE dbo.sp_Urunler_Ara
+    @AramaMetni NVARCHAR(150) = NULL,
+    @KategoriID INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @TemizArama NVARCHAR(150) = NULLIF(LTRIM(RTRIM(@AramaMetni)), N'');
+
+    SELECT
+        u.UrunID,
+        u.Barkod,
+        u.UrunAdi,
+        u.KategoriID,
+        k.KategoriAdi,
+        u.TedarikciID,
+        t.TedarikciAdi,
+        u.Fiyat,
+        u.StokMiktari,
+        u.KritikStokSeviyesi
+    FROM dbo.Urunler u
+    INNER JOIN dbo.Kategoriler k ON u.KategoriID = k.KategoriID
+    INNER JOIN dbo.Tedarikciler t ON u.TedarikciID = t.TedarikciID
+    WHERE (@KategoriID IS NULL OR @KategoriID = 0 OR u.KategoriID = @KategoriID)
+      AND (
+            @TemizArama IS NULL
+            OR u.UrunAdi LIKE N'%' + @TemizArama + N'%'
+            OR u.Barkod LIKE N'%' + @TemizArama + N'%'
+            OR k.KategoriAdi LIKE N'%' + @TemizArama + N'%'
+            OR t.TedarikciAdi LIKE N'%' + @TemizArama + N'%'
+          )
+    ORDER BY u.UrunID DESC;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Urunler_StokGuncelle
+    @UrunID INT,
+    @EklenecekAdet INT,
+    @YeniKritikSeviye INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @MevcutStok INT;
+
+    SELECT @MevcutStok = StokMiktari
+    FROM dbo.Urunler
+    WHERE UrunID = @UrunID;
+
+    IF @MevcutStok IS NULL
+    BEGIN
+        RAISERROR(N'Stok güncellenecek ürün bulunamadı.', 16, 1);
+        RETURN;
+    END;
+
+    IF (@MevcutStok + @EklenecekAdet) < 0
+    BEGIN
+        RAISERROR(N'Stok miktarı 0''ın altına düşemez.', 16, 1);
+        RETURN;
+    END;
+
+    IF @YeniKritikSeviye IS NOT NULL AND @YeniKritikSeviye < 0
+    BEGIN
+        RAISERROR(N'Kritik stok seviyesi negatif olamaz.', 16, 1);
+        RETURN;
+    END;
+
+    UPDATE dbo.Urunler
+    SET
+        StokMiktari = StokMiktari + @EklenecekAdet,
+        KritikStokSeviyesi = ISNULL(@YeniKritikSeviye, KritikStokSeviyesi)
+    WHERE UrunID = @UrunID;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Tedarikciler_Ara
+    @AramaMetni NVARCHAR(100) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @TemizArama NVARCHAR(100) = NULLIF(LTRIM(RTRIM(@AramaMetni)), N'');
+
+    SELECT
+        TedarikciID,
+        TedarikciAdi,
+        Telefon,
+        Eposta,
+        Adres
+    FROM dbo.Tedarikciler
+    WHERE @TemizArama IS NULL
+       OR TedarikciAdi LIKE N'%' + @TemizArama + N'%'
+       OR Telefon LIKE N'%' + @TemizArama + N'%'
+       OR ISNULL(Eposta, N'') LIKE N'%' + @TemizArama + N'%'
+       OR ISNULL(Adres, N'') LIKE N'%' + @TemizArama + N'%'
+    ORDER BY TedarikciID DESC;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Musteriler_Ara
+    @AramaMetni NVARCHAR(100) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @TemizArama NVARCHAR(100) = NULLIF(LTRIM(RTRIM(@AramaMetni)), N'');
+
+    SELECT
+        MusteriID,
+        Ad,
+        Soyad,
+        Telefon,
+        Eposta,
+        KayitTarihi
+    FROM dbo.Musteriler
+    WHERE @TemizArama IS NULL
+       OR Ad LIKE N'%' + @TemizArama + N'%'
+       OR Soyad LIKE N'%' + @TemizArama + N'%'
+       OR (Ad + N' ' + Soyad) LIKE N'%' + @TemizArama + N'%'
+       OR Telefon LIKE N'%' + @TemizArama + N'%'
+       OR ISNULL(Eposta, N'') LIKE N'%' + @TemizArama + N'%'
+    ORDER BY MusteriID DESC;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.sp_Satislar_Filtrele
+    @BaslangicTarihi DATE = NULL,
+    @BitisTarihi DATE = NULL,
+    @MusteriID INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        s.SatisID,
+        s.MusteriID,
+        m.Ad + N' ' + m.Soyad AS MusteriAdSoyad,
+        s.SatisTarihi,
+        s.ToplamTutar
+    FROM dbo.Satislar s
+    INNER JOIN dbo.Musteriler m ON s.MusteriID = m.MusteriID
+    WHERE (@MusteriID IS NULL OR @MusteriID = 0 OR s.MusteriID = @MusteriID)
+      AND (@BaslangicTarihi IS NULL OR CAST(s.SatisTarihi AS DATE) >= @BaslangicTarihi)
+      AND (@BitisTarihi IS NULL OR CAST(s.SatisTarihi AS DATE) <= @BitisTarihi)
+    ORDER BY s.SatisID DESC;
+END;
+GO
