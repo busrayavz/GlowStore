@@ -21,7 +21,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- Yeni eklenen ürün kritik stoktaysa veya StokMiktari azalıp kritik seviyeye düştüyse çalışır
+   
     IF NOT EXISTS (SELECT 1 FROM deleted) OR UPDATE(StokMiktari)
     BEGIN
         INSERT INTO dbo.KritikStokLog (UrunID, UrunAdi, MevcutStok, KritikSeviye)
@@ -39,8 +39,6 @@ END;
 GO
 
 
-
-   /* INDEXLER */
 
 
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Urunler_UrunAdi' AND object_id = OBJECT_ID('dbo.Urunler'))
@@ -62,7 +60,7 @@ GO
 
 /*BAZI ÖZEL SORGULAR*/
 
-/* En Pahalı Ürün*/
+
 CREATE OR ALTER PROCEDURE dbo.sp_Rapor_EnPahaliUrun
 AS
 BEGIN
@@ -83,7 +81,7 @@ BEGIN
 END;
 GO
 
-/* En Çok Ürün Satın Alan Müşteri*/
+
 CREATE OR ALTER PROCEDURE dbo.sp_Rapor_EnCokUrunAlanMusteri
 AS
 BEGIN
@@ -103,7 +101,7 @@ BEGIN
 END;
 GO
 
-/* Kritik Stok Seviyesindeki Ürünler*/
+
 CREATE OR ALTER PROCEDURE dbo.sp_Rapor_KritikStoktakiUrunler
 AS
 BEGIN
@@ -125,7 +123,7 @@ BEGIN
 END;
 GO
 
-/* En Çok Satılan Ürünler*/
+
 CREATE OR ALTER PROCEDURE dbo.sp_Rapor_EnCokSatilanUrunler
 AS
 BEGIN
@@ -145,7 +143,7 @@ BEGIN
 END;
 GO
 
-/* Kategori Bazlı Satış Özeti*/
+
 CREATE OR ALTER PROCEDURE dbo.sp_Rapor_KategoriBazliSatislar
 AS
 BEGIN
@@ -163,7 +161,7 @@ BEGIN
 END;
 GO
 
-/* Kritik Stok Trigger Logları */
+
 CREATE OR ALTER PROCEDURE dbo.sp_KritikStokLog_Listele
 AS
 BEGIN
@@ -203,7 +201,7 @@ BEGIN
 END;
 GO
 
-/* Satış Grafiği (7G / 30G / 3A / 1Y) */
+
 CREATE OR ALTER PROCEDURE dbo.sp_Rapor_SatisGrafigi
     @GunSayisi INT = 30
 AS
@@ -246,7 +244,7 @@ BEGIN
 END;
 GO
 
-/* Tarih Aralığına Göre Satış Analizi */
+
 CREATE OR ALTER PROCEDURE dbo.sp_Rapor_TarihAraligiSatislar
     @BaslangicTarihi DATE = NULL,
     @BitisTarihi DATE = NULL
@@ -276,7 +274,7 @@ BEGIN
 END;
 GO
 
-/* Hiç Satılmayan Ürünler */
+
 CREATE OR ALTER PROCEDURE dbo.sp_Rapor_HicSatilmayanUrunler
 AS
 BEGIN
@@ -299,7 +297,7 @@ BEGIN
 END;
 GO
 
-/* Tedarikçi Bazlı Ürün ve Stok Özeti */
+
 CREATE OR ALTER PROCEDURE dbo.sp_Rapor_TedarikciBazliOzet
 AS
 BEGIN
